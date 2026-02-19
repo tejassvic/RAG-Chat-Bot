@@ -1,4 +1,6 @@
-# DIT University AI Chatbot
+# RAG Chat Bot
+
+![Chatbot Interface](./screenshot/1.png)
 
 A Retrieval-Augmented Generation (RAG) based Chatbot ecosystem designed for the DIT University website. It leverages Google's Gemini SDK for semantic embeddings and answer generation, FAISS for local offline vector search, and FastAPI via WebSockets for seamless real-time chat interactions.
 
