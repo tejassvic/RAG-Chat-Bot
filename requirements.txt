@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+faiss-cpu
+google-generativeai
+beautifulsoup4
+requests
+pymupdf
+python-docx
+pandas
+nltk
+tqdm

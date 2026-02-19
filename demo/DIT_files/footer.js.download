@@ -1,0 +1,84 @@
+var site_url = 'https://www.dituniversity.edu.in/';
+
+$(document).ready(function () {
+
+    /** Load More Blocks **/
+    $(".block").slice(0, 3).show();
+    if ($(".block:hidden").length !== 0) {
+        $("#load").show();
+    }
+    $("#load").on("click", function (e) {
+        e.preventDefault();
+        $(".block:hidden").slice(0, 3).slideDown();
+        if ($(".block:hidden").length === 0) {
+            $("#load").text("No More to view").fadeOut("slow");
+        }
+    });
+
+    /** Program Tabs **/
+    $('.menu1_box1 ul li.programname:first-child').addClass('active');
+    $(document).on('mouseover', '.programname', function () {
+        $('.course_name').hide();
+        $('.' + $(this).attr('rel')).show();
+        $('.programname').removeClass('active');
+        $(this).addClass('active');
+    });
+
+    /** About Type Tabs **/
+    $(document).on('mouseover', '.AboutType', function () {
+        $('.about_type').hide();
+        $('.' + $(this).attr('rel')).show();
+    });
+    $('.about_type').hide();
+    $('.about-us').show();
+
+    /** Newsletter Subscription **/
+    $('.reserve-button').on('click', function (e) {
+        e.preventDefault();
+        var email = $('.email_newsletter').val().trim();
+        var expr = /^([\w.-]+)@([\w-]+\.)+([a-zA-Z]{2,4}|[0-9]{1,3})$/;
+
+        if (expr.test(email)) {
+            $('.errEmail').html('');
+            $.ajax({
+                url: site_url + 'newsletter',
+                type: 'post',
+                data: { email: email },
+                success: function (result) {
+                    if (result === 'allow') {
+                        $('.errEmail').html('<span style="color:green;">Thanks for subscribing!</span>');
+                        $('.email_newsletter').val('');
+                    } else if (result === 'not_allow') {
+                        $('.errEmail').html('<span style="color:red;">Already subscribed.</span>');
+                    } else {
+                        $('.errEmail').html('<span style="color:red;">Something went wrong. Try again later!</span>');
+                    }
+                },
+                error: function () {
+                    $('.errEmail').html('<span style="color:red;">Server error. Please try again!</span>');
+                }
+            });
+        } else {
+            $('.errEmail').html('<span style="color:red;">Please enter a valid email!</span>');
+        }
+    });
+
+    /** Testimonial Modal **/
+    $(document).on('click', '.testiModal', function () {
+        var testid = $(this).attr('rel');
+        $.ajax({
+            url: site_url + 'testimonials/gettestimonialbyid',
+            type: 'get',
+            data: { testid: testid },
+            success: function (data) {
+                $('.modal-body').html(data);
+                $('#testimonialModal').modal('show');
+            },
+            error: function () {
+                $('.modal-body').html('<p style="color:red;">Unable to load testimonial.</p>');
+                $('#testimonialModal').modal('show');
+            }
+        });
+    });
+
+});
